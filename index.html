@@ -29,7 +29,7 @@ select,input[type=text],input[type=date],input[type=password]{width:100%;font:in
 button{font:inherit;cursor:pointer}
 .btn{background:var(--ink);color:var(--sheet);border:0;border-radius:6px;padding:11px 14px;font-weight:800}
 :focus-visible{outline:3px solid var(--red);outline-offset:2px}
-.tabs{display:flex;gap:6px;margin:16px 0 10px}
+.tabs{display:flex;gap:6px;margin:8px 0 12px}#newBtn{width:100%;margin-bottom:14px}
 .tab{flex:1;background:transparent;border:1px solid var(--line);border-radius:6px;padding:9px 6px;font-weight:800;color:var(--mute)}
 .tab[aria-selected=true]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
 .group h3{font-size:.95rem;margin:16px 4px 6px;color:var(--ink)}
@@ -77,8 +77,13 @@ button{font:inherit;cursor:pointer}
 <div class="wrap" id="app" hidden>
   <h1>Uyga vazifa daftari</h1>
   <p class="sub" id="today"></p>
-  <div class="sheet next" id="next"></div>
-  <div class="sheet add">
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="todo">Qilish kerak</button>
+    <button class="tab" role="tab" data-tab="done">Bajarilgan</button>
+    <button class="tab" role="tab" data-tab="plan">Dars jadvali</button>
+  </div>
+  <button class="btn" id="newBtn" type="button">+ Yangi vazifa</button>
+  <div class="sheet add" id="addBox" hidden>
     <label for="subj">Qaysi fandan?</label>
     <select id="subj"></select>
     <label for="txt">Vazifa nima?</label>
@@ -87,11 +92,7 @@ button{font:inherit;cursor:pointer}
     <input type="date" id="due">
     <button class="btn" id="addBtn" type="button">Vazifani qo’shish</button>
   </div>
-  <div class="tabs" role="tablist">
-    <button class="tab" role="tab" data-tab="todo">Qilish kerak</button>
-    <button class="tab" role="tab" data-tab="done">Bajarilgan</button>
-    <button class="tab" role="tab" data-tab="plan">Dars jadvali</button>
-  </div>
+  <div class="sheet next" id="next"></div>
   <div id="view"></div>
   <datalist id="sl"></datalist>
   <div class="foot">
@@ -170,7 +171,7 @@ function itemHtml(i){
 }
 
 function renderView(){
-  var v=$("#view"),h="";
+  var v=$("#view"),h="";$("#next").hidden=tab!=="todo";
   document.querySelectorAll(".tab").forEach(function(b){b.setAttribute("aria-selected",b.dataset.tab===tab)});
   if(tab==="todo"){
     var p=items.filter(function(i){return !i.done}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
@@ -227,9 +228,10 @@ function add(){
   var t=$("#txt").value.trim();
   if(!t){$("#txt").focus();return}
   items.push({id:Date.now()+Math.random().toString(36).slice(2,6),s:$("#subj").value,t:t,d:$("#due").value||nextLesson($("#subj").value),done:false});
-  save();$("#txt").value="";dueTouched=false;syncDue();tab="todo";renderAll();
+  save();$("#txt").value="";dueTouched=false;syncDue();tab="todo";$("#addBox").hidden=true;$("#newBtn").textContent="+ Yangi vazifa";renderAll();
 }
 $("#addBtn").addEventListener("click",add);
+$("#newBtn").addEventListener("click",function(){var b=$("#addBox");b.hidden=!b.hidden;this.textContent=b.hidden?"+ Yangi vazifa":"Yopish";if(!b.hidden)$("#txt").focus()});
 $("#txt").addEventListener("keydown",function(e){if(e.key==="Enter")add()});
 document.querySelector(".tabs").addEventListener("click",function(e){var b=e.target.closest(".tab");if(b){tab=b.dataset.tab;resetArm=false;renderView()}});
 $("#view").addEventListener("change",function(e){
