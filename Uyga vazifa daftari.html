@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Uyga vazifa daftari</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f6f9fd;--grid:#dbe6f3;--sheet:#ffffff;--ink:#1b2f6b;--text:#1d2433;--mute:#5b6784;--line:#d3ddec;--red:#e0464c;--ok:#23895c;--chip:#e6eefb;--warn:#fdecec;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#10172b;--grid:#1a2440;--sheet:#172038;--ink:#a9c0ff;--text:#e8ecf7;--mute:#9aa6c5;--line:#2a3658;--red:#ff7076;--ok:#52c995;--chip:#22305a;--warn:#3a2030;color-scheme:dark}}
+:root[data-theme="dark"]{--paper:#10172b;--grid:#1a2440;--sheet:#172038;--ink:#a9c0ff;--text:#e8ecf7;--mute:#9aa6c5;--line:#2a3658;--red:#ff7076;--ok:#52c995;--chip:#22305a;--warn:#3a2030;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background-color:var(--paper);
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;line-height:1.5}
+.wrap{max-width:680px;margin:0 auto;padding:20px 14px 60px}
+h1{font-family:"Caveat","Segoe Print",cursive;font-size:clamp(2.4rem,9vw,3.4rem);color:var(--ink);margin:6px 0 2px;line-height:1}
+.sub{color:var(--mute);margin:0 0 16px;font-weight:600}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:6px;padding:14px 16px;margin-bottom:14px}
+.next h2{font-size:1rem;margin:0 0 4px;color:var(--ink)}
+.next p{margin:4px 0;font-size:.95rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{background:var(--chip);color:var(--ink);border-radius:5px;padding:2px 8px;font-size:.82rem;font-weight:800}
+.add{display:grid;gap:8px}
+.add label{font-size:.85rem;font-weight:800;color:var(--ink)}
+select,input[type=text],input[type=date],input[type=password]{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--text)}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--ink);color:var(--sheet);border:0;border-radius:6px;padding:11px 14px;font-weight:800}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.tabs{display:flex;gap:6px;margin:16px 0 10px}
+.tab{flex:1;background:transparent;border:1px solid var(--line);border-radius:6px;padding:9px 6px;font-weight:800;color:var(--mute)}
+.tab[aria-selected=true]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.group h3{font-size:.95rem;margin:16px 4px 6px;color:var(--ink)}
+.group.late h3{color:var(--red)}
+.item{display:flex;gap:10px;align-items:flex-start;background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:6px}
+.late .item{background:var(--warn)}
+.chk{flex:none;width:28px;height:28px;border:2px solid var(--ink);border-radius:6px;background:transparent;color:var(--sheet);font-weight:800;line-height:1;padding:0}
+.done .chk{background:var(--ok);border-color:var(--ok)}
+.body{flex:1;min-width:0}
+.body b{display:inline-block;font-size:.8rem;color:var(--ink);background:var(--chip);border-radius:5px;padding:0 7px}
+.body div{overflow-wrap:anywhere;margin-top:2px}
+.done .body div{text-decoration:line-through;color:var(--mute)}
+.del{flex:none;border:0;background:transparent;color:var(--mute);font-size:1.3rem;padding:0 6px}
+.empty{text-align:center;color:var(--mute);padding:26px 10px;font-weight:600}
+.link{background:none;border:0;color:var(--red);font-weight:800;margin-top:12px;cursor:pointer;font-size:.95rem;padding:4px 8px}
+[hidden]{display:none!important}
+.err{color:var(--red);font-weight:800;margin:0;min-height:1.2em}
+.foot{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px;border-top:1px solid var(--line)}
+.dayrow{display:flex;gap:6px;margin-bottom:10px}
+.dbtn{flex:1;border:1px solid var(--line);background:var(--sheet);color:var(--mute);border-radius:6px;padding:8px 2px;font-weight:800}
+.dbtn[aria-pressed=true]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.les{display:flex;gap:8px;align-items:flex-start;background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin-bottom:5px}
+.les .n{flex:none;width:22px;color:var(--mute);font-weight:800;text-align:center;padding-top:2px}
+.les small{color:var(--mute)}
+.les input{padding:6px 8px}
+.mute{color:var(--mute);font-size:.9rem}
+.dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:7px;border:2px solid var(--line)}
+.dot.on{background:var(--red);border-color:var(--red)}
+.mv{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:5px;width:28px;height:30px;padding:0}
+.bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.bar .link{margin-top:0}
+</style>
+</head>
+<body>
+<div class="wrap" id="lock">
+  <h1>Uyga vazifa daftari</h1>
+  <div class="sheet add">
+    <label for="pin" id="lockTitle"></label>
+    <p class="sub" id="lockHint" style="margin:0"></p>
+    <input type="password" id="pin" inputmode="numeric" autocomplete="off" maxlength="12">
+    <p id="lockErr" class="err" role="alert"></p>
+    <button class="btn" id="pinBtn" type="button"></button>
+  </div>
+</div>
+<div class="wrap" id="app" hidden>
+  <h1>Uyga vazifa daftari</h1>
+  <p class="sub" id="today"></p>
+  <div class="sheet next" id="next"></div>
+  <div class="sheet add">
+    <label for="subj">Qaysi fandan?</label>
+    <select id="subj"></select>
+    <label for="txt">Vazifa nima?</label>
+    <input type="text" id="txt" placeholder="Masalan: 45-bet, 3–5-mashqlar" maxlength="200">
+    <label for="due">Qachongacha topshiriladi?</label>
+    <input type="date" id="due">
+    <button class="btn" id="addBtn" type="button">Vazifani qo’shish</button>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" data-tab="todo">Qilish kerak</button>
+    <button class="tab" role="tab" data-tab="done">Bajarilgan</button>
+    <button class="tab" role="tab" data-tab="plan">Dars jadvali</button>
+  </div>
+  <div id="view"></div>
+  <datalist id="sl"></datalist>
+  <div class="foot">
+    <button class="link" type="button" id="lockNow">Qulflash</button>
+    <button class="link" type="button" id="exp">Nusxa saqlash</button>
+    <label class="link" for="imp" tabindex="0">Nusxani yuklash</label>
+    <input type="file" id="imp" accept=".json,application/json" hidden>
+  </div>
+</div>
+
+<script>
+var DAYS=[
+["Kimyo","Matematika","Rus tili","Ingliz tili","Ingliz tili","Informatika","Nemis tili","Nemis tili","Ingliz tili","Ingliz tili"],
+["Matematika","Biologiya","Ona tili","Biologiya","Fizika","O’zbekiston tarixi","Nemis tili","Nemis tili","Robototexnika","Tarbiya"],
+["Matematika","Geografiya","Ona tili","Informatika","Ingliz tili","Ingliz tili","Nemis tili","Nemis tili","Nemis tili","Fut/Taek/Gim"],
+["Rus tili","Fizika","O’zbekiston tarixi","Ona tili","Matematika","Informatika","Nemis tili","Nemis tili","Nemis tili","Uyga vazifa"],
+["Jismoniy tarbiya","Matematika","Kimyo","Jahon tarixi","Adabiyot","Adabiyot","Nemis tili","Nemis tili","Ingliz tili","Ingliz tili"]];
+var DEF=JSON.parse(JSON.stringify(DAYS));
+var DN=["Yakshanba","Dushanba","Seshanba","Chorshanba","Payshanba","Juma","Shanba"];
+var DNS=["Du","Se","Chor","Pay","Juma"];
+var MN=["yanvar","fevral","mart","aprel","may","iyun","iyul","avgust","sentabr","oktabr","noyabr","dekabr"];
+var SKIP=["Fut/Taek/Gim","Uyga vazifa","Tarbiya","Jismoniy tarbiya"];
+var SUBJECTS=[];
+function rebuildSubjects(){
+  SUBJECTS=[];
+  DAYS.forEach(function(d){d.forEach(function(s){if(SKIP.indexOf(s)<0&&SUBJECTS.indexOf(s)<0)SUBJECTS.push(s)})});
+  items.forEach(function(i){if(SUBJECTS.indexOf(i.s)<0)SUBJECTS.push(i.s)});
+  SUBJECTS.sort(function(a,b){return a.localeCompare(b,"uz")});
+}
+
+var items=[],tab="todo",dueTouched=false,selDay=null,editing=false,resetArm=false,KEY="uv:items",DK="uv:days";
+try{items=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){items=[]}
+try{var sd=JSON.parse(localStorage.getItem(DK)||"null");if(validDays(sd))DAYS=sd}catch(e){}
+function validDays(d){return Array.isArray(d)&&d.length===5&&d.every(function(x){return Array.isArray(x)&&x.every(function(s){return typeof s==="string"})})}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(items))}catch(e){}}
+function saveDays(){try{localStorage.setItem(DK,JSON.stringify(DAYS))}catch(e){}}
+rebuildSubjects();
+
+function $(s){return document.querySelector(s)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function pad(n){return String(n).padStart(2,"0")}
+function iso(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function parse(s){var p=s.split("-").map(Number);return new Date(p[0],p[1]-1,p[2])}
+function today(){var t=new Date();return new Date(t.getFullYear(),t.getMonth(),t.getDate())}
+function plus(d,n){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)}
+function nice(d){return DN[d.getDay()]+", "+d.getDate()+"-"+MN[d.getMonth()]}
+function nextLesson(sub){
+  var t=today();
+  for(var i=1;i<=14;i++){var x=plus(t,i),w=x.getDay();if(w>=1&&w<=5&&DAYS[w-1].indexOf(sub)>=0)return iso(x)}
+  return iso(plus(t,1));
+}
+function nextSchoolDay(){var t=today();for(var i=1;i<=7;i++){var x=plus(t,i);if(x.getDay()>=1&&x.getDay()<=5)return x}return plus(t,1)}
+function dayDiff(s){return Math.round((parse(s)-today())/86400000)}
+function groupTitle(s){
+  var n=dayDiff(s);
+  if(n<0)return "Muddati o’tgan: "+nice(parse(s));
+  if(n===0)return "Bugun, "+nice(parse(s));
+  if(n===1)return "Ertaga, "+nice(parse(s));
+  return nice(parse(s));
+}
+
+function renderNext(){
+  var d=nextSchoolDay(),subs=[];
+  DAYS[d.getDay()-1].forEach(function(s){if(SKIP.indexOf(s)<0&&subs.indexOf(s)<0)subs.push(s)});
+  var k=iso(d),due=items.filter(function(i){return !i.done&&i.d===k});
+  var h='<h2>Keyingi dars kuni: '+nice(d)+'</h2>';
+  h+=due.length?'<p><b>'+due.length+' ta vazifa</b> topshirishingiz kerak: '+due.map(function(i){return esc(i.s)}).join(", ")+'.</p>':'<p>Bu kunga topshiriladigan vazifa yo’q.</p>';
+  h+='<p>Sumkaga solish uchun fanlar:</p><div class="chips">'+subs.map(function(s){return '<span class="chip">'+esc(s)+'</span>'}).join("")+'</div>';
+  $("#next").innerHTML=h;
+}
+
+function itemHtml(i){
+  return '<div class="item'+(i.done?' done':'')+'"><button class="chk" type="button" data-id="'+i.id+'" data-act="toggle" aria-label="'+(i.done?'Bajarilmadi deb belgilash':'Bajarildi deb belgilash')+'">'+(i.done?'✓':'')+'</button>'+
+  '<div class="body"><b>'+esc(i.s)+'</b><div>'+esc(i.t)+'</div></div>'+
+  '<button class="del" type="button" data-id="'+i.id+'" data-act="del" aria-label="Vazifani o’chirish">×</button></div>';
+}
+
+function renderView(){
+  var v=$("#view"),h="";
+  document.querySelectorAll(".tab").forEach(function(b){b.setAttribute("aria-selected",b.dataset.tab===tab)});
+  if(tab==="todo"){
+    var p=items.filter(function(i){return !i.done}).sort(function(a,b){return a.d<b.d?-1:a.d>b.d?1:0});
+    if(!p.length)h='<div class="empty">Hozircha vazifa yo’q. Yuqoridan yangi vazifa qo’shing.</div>';
+    var last="";
+    p.forEach(function(i){
+      if(i.d!==last){if(last)h+='</div>';last=i.d;h+='<div class="group'+(dayDiff(i.d)<0?' late':'')+'"><h3>'+esc(groupTitle(i.d))+'</h3>'}
+      h+=itemHtml(i);
+    });
+    if(last)h+='</div>';
+  }else if(tab==="done"){
+    var d=items.filter(function(i){return i.done});
+    h=d.length?d.map(itemHtml).join("")+'<button class="link" type="button" data-act="clear">Bajarilganlarni tozalash</button>':'<div class="empty">Hali bajarilgan vazifa yo’q.</div>';
+  }else{
+    if(selDay===null){var w0=today().getDay();selDay=(w0>=1&&w0<=5)?w0-1:nextSchoolDay().getDay()-1}
+    h='<div class="dayrow">'+DNS.map(function(n,x){return '<button type="button" class="dbtn" data-day="'+x+'" aria-pressed="'+(x===selDay)+'">'+n+'</button>'}).join("")+'</div>';
+    h+='<div class="bar"><button class="link" type="button" data-act="edit">'+(editing?'Tayyor':'Jadvalni o’zgartirish')+'</button>';
+    if(editing)h+='<button class="link" type="button" data-act="ladd">+ Dars qo’shish</button><button class="link" type="button" data-act="reset">'+(resetArm?'Aniqmi? Yana bosing':'Asl jadvalga qaytarish')+'</button>';
+    h+='</div>';
+    var seen={},L=DAYS[selDay];
+    L.forEach(function(s,r){
+      if(editing){
+        h+='<div class="les"><span class="n">'+(r+1)+'</span><input type="text" class="li" data-r="'+r+'" list="sl" maxlength="40" value="'+esc(s)+'" aria-label="'+(r+1)+'-dars">'+
+        '<button class="mv" type="button" data-act="up" data-r="'+r+'" aria-label="Yuqoriga">▲</button><button class="mv" type="button" data-act="down" data-r="'+r+'" aria-label="Pastga">▼</button>'+
+        '<button class="del" type="button" data-act="ldel" data-r="'+r+'" aria-label="Darsni o’chirish">×</button></div>';
+        return;
+      }
+      var real=SKIP.indexOf(s)<0,hw=real?items.filter(function(i){return !i.done&&i.s===s}):[];
+      h+='<div class="les"><span class="n">'+(r+1)+'</span><div class="body"><b>'+esc(s)+'</b>';
+      if(real&&!seen[s]){
+        h+=hw.length?hw.map(function(i){return '<div>'+esc(i.t)+' <small>('+esc(groupTitle(i.d))+')</small></div>'}).join(""):'<div class="mute">Vazifa yo’q</div>';
+      }else if(real){h+='<div class="mute">Yuqoridagi darsga qarang</div>'}
+      seen[s]=1;
+      h+='</div><span class="dot'+(hw.length?' on':'')+'" title="'+(hw.length?'Vazifa bor':'Vazifa yo’q')+'"></span></div>';
+    });
+    if(!L.length)h+='<div class="empty">Bu kunda dars yo’q.</div>';
+  }
+  v.innerHTML=h;
+}
+
+function fillSubjects(){
+  var cur=$("#subj").value;
+  $("#subj").innerHTML=SUBJECTS.map(function(s){return '<option>'+esc(s)+'</option>'}).join("");
+  if(SUBJECTS.indexOf(cur)>=0)$("#subj").value=cur;
+  $("#sl").innerHTML=SUBJECTS.concat(SKIP).map(function(s){return '<option value="'+esc(s)+'">'}).join("");
+  syncDue();
+}
+function syncDue(){if(!dueTouched)$("#due").value=nextLesson($("#subj").value)}
+function afterDays(){saveDays();rebuildSubjects();fillSubjects();renderAll()}
+
+$("#subj").addEventListener("change",syncDue);
+$("#due").addEventListener("change",function(){dueTouched=true});
+function add(){
+  var t=$("#txt").value.trim();
+  if(!t){$("#txt").focus();return}
+  items.push({id:Date.now()+Math.random().toString(36).slice(2,6),s:$("#subj").value,t:t,d:$("#due").value||nextLesson($("#subj").value),done:false});
+  save();$("#txt").value="";dueTouched=false;syncDue();tab="todo";renderAll();
+}
+$("#addBtn").addEventListener("click",add);
+$("#txt").addEventListener("keydown",function(e){if(e.key==="Enter")add()});
+document.querySelector(".tabs").addEventListener("click",function(e){var b=e.target.closest(".tab");if(b){tab=b.dataset.tab;resetArm=false;renderView()}});
+$("#view").addEventListener("change",function(e){
+  var t=e.target;if(!t.classList.contains("li"))return;
+  var r=+t.dataset.r,val=t.value.trim();
+  if(!val){t.value=DAYS[selDay][r];return}
+  DAYS[selDay][r]=val;
+  saveDays();rebuildSubjects();fillSubjects();renderNext();
+});
+$("#view").addEventListener("click",function(e){
+  var dd=e.target.closest("[data-day]");if(dd){selDay=+dd.dataset.day;resetArm=false;renderView();return}
+  var b=e.target.closest("[data-act]");if(!b)return;
+  var a=b.dataset.act,r=+b.dataset.r,L=DAYS[selDay];
+  if(a==="edit"){editing=!editing;resetArm=false;renderView();return}
+  if(a==="ladd"){L.push("Yangi dars");afterDays();return}
+  if(a==="ldel"){L.splice(r,1);afterDays();return}
+  if(a==="up"||a==="down"){var o=a==="up"?r-1:r+1;if(o<0||o>=L.length)return;var tmp=L[r];L[r]=L[o];L[o]=tmp;afterDays();return}
+  if(a==="reset"){
+    if(!resetArm){resetArm=true;renderView();return}
+    DAYS=JSON.parse(JSON.stringify(DEF));resetArm=false;afterDays();return;
+  }
+  if(a==="clear"){items=items.filter(function(i){return !i.done})}
+  else{
+    var idx=items.findIndex(function(i){return i.id===b.dataset.id});if(idx<0)return;
+    if(a==="toggle")items[idx].done=!items[idx].done;else items.splice(idx,1);
+  }
+  save();renderAll();
+});
+function renderAll(){renderNext();renderView()}
+
+function hh(s){var h1=0xdeadbeef,h2=0x41c6ce57;for(var i=0;i<s.length;i++){var c=s.charCodeAt(i);h1=Math.imul(h1^c,2654435761);h2=Math.imul(h2^c,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return(4294967296*(2097151&h2)+(h1>>>0)).toString(36)}
+var PK="uv:pin";
+function getPin(){try{return localStorage.getItem(PK)}catch(e){return null}}
+function openApp(){$("#lock").hidden=true;$("#app").hidden=false;$("#lockErr").textContent="";renderAll()}
+function setupLock(){
+  var has=getPin();
+  $("#lockTitle").textContent=has?"PIN kodni kiriting":"Yangi PIN kod o’rnating";
+  $("#lockHint").textContent=has?"Daftar faqat sizga ochiladi.":"Kamida 4 ta raqam. Uni eslab qoling.";
+  $("#pinBtn").textContent=has?"Ochish":"PIN o’rnatish";
+  $("#pin").value="";
+}
+function submitPin(){
+  var v=$("#pin").value.trim(),has=getPin();
+  if(!has){
+    if(!/^\d{4,}$/.test(v)){$("#lockErr").textContent="Kamida 4 ta raqam kiriting.";return}
+    try{localStorage.setItem(PK,hh("uv|"+v))}catch(e){}
+    $("#pin").value="";openApp();
+  }else if(hh("uv|"+v)===has){$("#pin").value="";openApp()}
+  else{$("#lockErr").textContent="PIN noto’g’ri. Qayta urinib ko’ring.";$("#pin").select()}
+}
+$("#pinBtn").addEventListener("click",submitPin);
+$("#pin").addEventListener("keydown",function(e){if(e.key==="Enter")submitPin()});
+$("#lockNow").addEventListener("click",function(){$("#app").hidden=true;$("#lock").hidden=false;editing=false;setupLock();$("#pin").focus()});
+$("#exp").addEventListener("click",function(){
+  var b=new Blob([JSON.stringify({items:items,days:DAYS})],{type:"application/json"}),a=document.createElement("a");
+  a.href=URL.createObjectURL(b);a.download="vazifalar.json";a.click();
+});
+$("#imp").addEventListener("change",function(e){
+  var f=e.target.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){try{
+    var d=JSON.parse(r.result);
+    if(Array.isArray(d)){items=d}
+    else if(d&&Array.isArray(d.items)){items=d.items;if(validDays(d.days))DAYS=d.days}
+    else return;
+    save();saveDays();rebuildSubjects();fillSubjects();renderAll();
+  }catch(x){}};
+  r.readAsText(f);
+});
+
+$("#today").textContent="Bugun "+nice(today())+". Vazifalarni unutmang!";
+fillSubjects();setupLock();
+</script>
+</body>
+</html>
