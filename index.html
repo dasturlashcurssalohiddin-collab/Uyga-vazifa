@@ -64,7 +64,9 @@ button{font:inherit;cursor:pointer}
 .chip{background:var(--chip);color:var(--ink);border-radius:8px;padding:2px 8px;font-size:.82rem;font-weight:800}
 .sc{border:1px solid transparent;background:var(--chip);color:var(--ink);border-radius:10px;padding:10px 14px;font-weight:600;font-size:1rem}
 .day .link{justify-self:start;padding-left:0}
-.sync{margin-left:auto;font-size:.8rem;color:var(--mute);font-weight:700}
+.sync{margin:-8px 0 10px;font-size:.9rem;color:var(--mute);font-weight:700;min-height:1.3em}
+.sync.bad{color:var(--red);font-size:1rem}
+.sync.good{color:var(--ok)}
 </style>
 </head>
 <body>
@@ -86,6 +88,7 @@ button{font:inherit;cursor:pointer}
 <div class="wrap" id="app" hidden>
   <h1>Uyga vazifa daftari</h1>
   <p class="sub" id="today"></p>
+  <p class="sync" id="syncState" aria-live="polite"></p>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" data-tab="week">Hafta</button>
     <button class="tab" role="tab" data-tab="done">Bajarilgan</button>
@@ -98,7 +101,6 @@ button{font:inherit;cursor:pointer}
     <button class="link" type="button" id="exp">Nusxa saqlash</button>
     <label class="link" for="imp" tabindex="0">Nusxani yuklash</label>
     <input type="file" id="imp" accept=".json,application/json" hidden>
-    <span class="sync" id="syncState" aria-live="polite"></span>
   </div>
 </div>
 
@@ -348,7 +350,7 @@ $("#authForm").addEventListener("submit", async e => {
 
 $("#lockNow").addEventListener("click", () => signOut(auth));
 
-function setSync(t){ const s = $("#syncState"); if(s) s.textContent = t; }
+function setSync(t){ const s = $("#syncState"); if(!s) return; s.textContent = t; s.className = "sync" + (/^(Saqlanmadi|Xatolik)/.test(t) ? " bad" : (t.startsWith("✓") ? " good" : "")); }
 
 window.cloudSave = function(){
   if(!uid) return;
