@@ -86,7 +86,7 @@ body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
 .sc{background:var(--chip);border-color:transparent;border-radius:10px;padding:10px 14px;font-weight:600;font-size:1rem}
 .chip{border-radius:8px}
 .link{color:var(--ink);font-weight:700}
-#authForm{border:2px solid #23a36a;border-left:2px solid #23a36a;box-shadow:0 4px 14px rgba(35,163,106,.15)}
+.group.late .item{border-color:var(--red)}
 </style>
 </head>
 <body>
@@ -184,6 +184,8 @@ function weekHtml(){
   var rng=mon.getMonth()===fri.getMonth()?mon.getDate()+"–"+fri.getDate()+"-"+MN[fri.getMonth()]:mon.getDate()+"-"+MN[mon.getMonth()]+" – "+fri.getDate()+"-"+MN[fri.getMonth()];
   var h='<div class="wnav"><button class="mv" type="button" data-act="nav" data-n="-1" aria-label="Oldingi hafta">‹</button><div class="wt"><b>'+rng+'</b><small>'+(wk===defWk()?'Hozirgi hafta':'')+'</small></div><button class="mv" type="button" data-act="nav" data-n="1" aria-label="Keyingi hafta">›</button></div>';
   if(wk!==defWk())h+='<div class="bar"><button class="link" type="button" data-act="now">Hozirgi haftaga qaytish</button></div>';
+  var late=wk===defWk()?items.filter(function(i){return !i.done&&i.d<t}):[];
+  if(late.length)h+='<div class="group late"><h3>Muddati o’tgan vazifalar</h3>'+late.map(itemHtml).join("")+'</div>';
   for(var x=0;x<5;x++){
     var d=plus(mon,x),k=iso(d),its=items.filter(function(i){return i.d===k});
     h+='<div class="day'+(k===t?' now':'')+'"><div class="dh"><b>'+nice(d)+'</b>'+(k===t?'<span class="chip">Bugun</span>':'')+'</div>';
