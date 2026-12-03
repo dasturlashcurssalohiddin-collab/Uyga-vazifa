@@ -7,32 +7,28 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--paper:#f6f9fd;--grid:#dbe6f3;--sheet:#ffffff;--ink:#1b2f6b;--text:#1d2433;--mute:#5b6784;--line:#d3ddec;--red:#e0464c;--ok:#23895c;--chip:#e6eefb;--warn:#fdecec;
+:root{--paper:#f4f8fd;--grid:#e4ecf6;--sheet:#ffffff;--ink:#14213d;--text:#14213d;--mute:#5f6b80;--line:#d9e3ef;--chip:#e3edf8;--acc:#8ec9f1;--accT:#10243f;--red:#e0464c;--ok:#23895c;--warn:#fdecec;
 color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#10172b;--grid:#1a2440;--sheet:#172038;--ink:#a9c0ff;--text:#e8ecf7;--mute:#9aa6c5;--line:#2a3658;--red:#ff7076;--ok:#52c995;--chip:#22305a;--warn:#3a2030;color-scheme:dark}}
-:root[data-theme="dark"]{--paper:#10172b;--grid:#1a2440;--sheet:#172038;--ink:#a9c0ff;--text:#e8ecf7;--mute:#9aa6c5;--line:#2a3658;--red:#ff7076;--ok:#52c995;--chip:#22305a;--warn:#3a2030;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f1626;--grid:#18233a;--sheet:#172033;--ink:#e6efff;--text:#e6efff;--mute:#9db0cc;--line:#26344f;--chip:#22304d;--acc:#5aa9de;--accT:#06131f;--red:#ff7076;--ok:#52c995;--warn:#3a2030;color-scheme:dark}}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background-color:var(--paper);
+body{margin:0;font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text);background-color:var(--paper);
 background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;line-height:1.5}
-.wrap{max-width:680px;margin:0 auto;padding:20px 14px 60px}
+.wrap{max-width:700px;margin:0 auto;padding:20px 14px 60px}
 h1{font-family:"Caveat","Segoe Print",cursive;font-size:clamp(2.4rem,9vw,3.4rem);color:var(--ink);margin:6px 0 2px;line-height:1}
 .sub{color:var(--mute);margin:0 0 16px;font-weight:600}
-.sheet{background:var(--sheet);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:6px;padding:14px 16px;margin-bottom:14px}
+.sheet{background:var(--sheet);border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:10px;box-shadow:0 4px 14px rgba(20,33,61,.08);padding:14px 16px;margin-bottom:14px}
 .add{display:grid;gap:8px}
 .add label{font-size:.85rem;font-weight:800;color:var(--ink)}
-input[type=text],input[type=password],input[type=email],input[type=tel]{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--text)}
+input[type=text],input[type=password],input[type=tel]{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--text)}
 button{font:inherit;cursor:pointer}
-.btn{background:var(--ink);color:var(--sheet);border:0;border-radius:6px;padding:10px 14px;font-weight:800}
+.btn{background:var(--acc);color:var(--accT);border:0;border-radius:8px;padding:10px 14px;font-weight:700}
 .btn:disabled{opacity:.6;cursor:wait}
-:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 .tabs{display:flex;gap:6px;margin:8px 0 12px}
-.tab{flex:1;background:transparent;border:1px solid var(--line);border-radius:6px;padding:9px 6px;font-weight:800;color:var(--mute)}
-.tab[aria-selected=true]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
-.group h3{font-size:.95rem;margin:12px 4px 6px;color:var(--ink)}
-.group.late h3{color:var(--red)}
-.item{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin-bottom:6px}
-.late .item{background:var(--warn)}
+.tab{flex:1;background:var(--sheet);border:1px solid var(--line);border-radius:8px;padding:9px 6px;font-weight:700;color:var(--ink)}
+.tab[aria-selected=true],.dbtn[aria-pressed=true],.sc[aria-pressed=true]{background:var(--acc);color:var(--accT);border-color:var(--acc)}
+.item{display:flex;gap:10px;align-items:flex-start;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 10px;margin-bottom:6px}
 .chk{flex:none;width:28px;height:28px;border:2px solid var(--ink);border-radius:6px;background:transparent;color:var(--sheet);font-weight:800;line-height:1;padding:0}
 .done .chk{background:var(--ok);border-color:var(--ok)}
 .body{flex:1;min-width:0}
@@ -41,71 +37,48 @@ button{font:inherit;cursor:pointer}
 .done .body div{text-decoration:line-through;color:var(--mute)}
 .del{flex:none;border:0;background:transparent;color:var(--mute);font-size:1.3rem;padding:0 6px}
 .empty{text-align:center;color:var(--mute);padding:26px 10px;font-weight:600}
-.link{background:none;border:0;color:var(--red);font-weight:800;cursor:pointer;font-size:.95rem;padding:4px 8px}
+.link{background:none;border:0;color:var(--ink);font-weight:700;cursor:pointer;font-size:.95rem;padding:4px 8px}
 [hidden]{display:none!important}
 .err{color:var(--red);font-weight:800;margin:0;min-height:1.2em}
 .okmsg{color:var(--ok);font-weight:800;margin:0}
 .foot{display:flex;flex-wrap:wrap;gap:6px;margin-top:24px;border-top:1px solid var(--line);padding-top:8px;align-items:center}
 .dayrow{display:flex;gap:6px;margin-bottom:10px}
-.dbtn{flex:1;border:1px solid var(--line);background:var(--sheet);color:var(--mute);border-radius:6px;padding:8px 2px;font-weight:800}
-.dbtn[aria-pressed=true]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
-.les{display:flex;gap:8px;align-items:flex-start;background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin-bottom:5px}
+.dbtn{flex:1;border:1px solid var(--line);background:var(--sheet);color:var(--mute);border-radius:8px;padding:8px 2px;font-weight:800}
+.les{display:flex;gap:8px;align-items:flex-start;background:var(--sheet);border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 10px rgba(20,33,61,.06);padding:8px 10px;margin-bottom:5px}
 .les .n{flex:none;width:22px;color:var(--mute);font-weight:800;text-align:center;padding-top:2px}
 .les small{color:var(--mute)}
 .les input{padding:6px 8px}
 .mute{color:var(--mute);font-size:.9rem;margin:4px 0}
 .dot{flex:none;width:12px;height:12px;border-radius:50%;margin-top:7px;border:2px solid var(--line)}
-.dot.on{background:var(--red);border-color:var(--red)}
-.mv{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:5px;width:28px;height:30px;padding:0}
+.dot.on{background:var(--ok);border-color:var(--ok)}
+.mv{flex:none;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:8px;width:28px;height:30px;padding:0}
 .bar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .wnav{display:flex;align-items:center;gap:8px;margin-bottom:10px}
 .wnav .mv{width:44px;height:42px;font-size:1.5rem;background:var(--sheet)}
 .wt{flex:1;text-align:center;display:flex;flex-direction:column;color:var(--ink);font-size:1.05rem}
 .wt small{color:var(--mute);font-weight:600;min-height:1.1em}
-.day{background:var(--sheet);border:1px solid var(--line);border-radius:6px;padding:10px 12px;margin-bottom:10px;display:grid;gap:6px}
-.day.now{border-color:var(--red);border-left-width:3px}
+.day{background:var(--sheet);border:1px solid var(--line);border-radius:10px;box-shadow:0 2px 10px rgba(20,33,61,.06);padding:10px 12px;margin-bottom:10px;display:grid;gap:6px}
+.day.now{border-color:var(--acc);border-left-width:3px}
 .dh{display:flex;justify-content:space-between;align-items:center;color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{background:var(--chip);color:var(--ink);border-radius:5px;padding:2px 8px;font-size:.82rem;font-weight:800}
-.sc{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:6px;padding:6px 10px;font-weight:800}
-.sc[aria-pressed=true]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.chip{background:var(--chip);color:var(--ink);border-radius:8px;padding:2px 8px;font-size:.82rem;font-weight:800}
+.sc{border:1px solid transparent;background:var(--chip);color:var(--ink);border-radius:10px;padding:10px 14px;font-weight:600;font-size:1rem}
 .day .link{justify-self:start;padding-left:0}
 .sync{margin-left:auto;font-size:.8rem;color:var(--mute);font-weight:700}
-:root{--paper:#f4f8fd;--grid:#e4ecf6;--sheet:#ffffff;--ink:#14213d;--text:#14213d;--mute:#5f6b80;--line:#d9e3ef;--chip:#e3edf8;--acc:#8ec9f1;--accT:#10243f}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0f1626;--grid:#18233a;--sheet:#172033;--ink:#e6efff;--text:#e6efff;--mute:#9db0cc;--line:#26344f;--chip:#22304d;--acc:#5aa9de;--accT:#06131f}}
-body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
-.wrap{max-width:700px}
-.sheet{border-left:3px solid var(--acc);border-radius:10px;box-shadow:0 4px 14px rgba(20,33,61,.08)}
-.day,.les{border-radius:10px;box-shadow:0 2px 10px rgba(20,33,61,.06)}
-.day.now{border-color:var(--acc)}
-.item{border-radius:8px}
-.btn{background:var(--acc);color:var(--accT);border-radius:8px;font-weight:700}
-.tab{background:var(--sheet);color:var(--ink);border-radius:8px;font-weight:700}
-.tab[aria-selected=true],.dbtn[aria-pressed=true],.sc[aria-pressed=true]{background:var(--acc);color:var(--accT);border-color:var(--acc)}
-.dbtn,.wnav .mv{border-radius:8px}
-.sc{background:var(--chip);border-color:transparent;border-radius:10px;padding:10px 14px;font-weight:600;font-size:1rem}
-.chip{border-radius:8px}
-.link{color:var(--ink);font-weight:700}
-.group.late .item{border-color:var(--red)}
 </style>
 </head>
 <body>
 
-<!-- KIRISH OYNASI (Firebase Authentication) -->
+<!-- KIRISH OYNASI: telefon raqam + parol -->
 <div class="wrap" id="lock">
   <h1>Uyga vazifa daftari</h1>
   <form class="sheet add" id="authForm" novalidate>
-    <label for="pin" id="lockTitle">Kirish</label>
-    <p class="sub" id="lockHint" style="margin:0">Shaxsiy kodingizni kiriting.</p>
-    <div id="phoneRow" hidden>
-      <input type="tel" id="phone" inputmode="numeric" autocomplete="tel" placeholder="+998 xx xxx xx xx" maxlength="17" aria-label="Telefon raqam">
-    </div>
-    <input type="password" id="pin" autocomplete="off" placeholder="Shaxsiy kod (6–20 ta harf yoki raqam)" maxlength="20" aria-label="Shaxsiy kod">
+    <label for="phone">Kirish</label>
+    <p class="sub" style="margin:0">Telefon raqam va parolingizni kiriting. Raqam yangi bo’lsa, hisob avtomatik ochiladi.</p>
+    <input type="tel" id="phone" autocomplete="tel" placeholder="+998 XX XXX XX XX" inputmode="numeric" maxlength="17">
+    <input type="password" id="pin" autocomplete="current-password" placeholder="Parol (kamida 6 ta belgi)" maxlength="64">
     <p id="lockErr" class="err" role="alert"></p>
     <button class="btn" id="pinBtn" type="submit">Kirish</button>
-    <div class="bar" style="margin:0">
-      <button class="link" id="modeBtn" type="button">Yangi hisob yaratish</button>
-    </div>
   </form>
 </div>
 
@@ -125,7 +98,6 @@ body{font-family:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif}
     <button class="link" type="button" id="exp">Nusxa saqlash</button>
     <label class="link" for="imp" tabindex="0">Nusxani yuklash</label>
     <input type="file" id="imp" accept=".json,application/json" hidden>
-    <span class="mute" id="who"></span>
     <span class="sync" id="syncState" aria-live="polite"></span>
   </div>
 </div>
@@ -146,11 +118,9 @@ var items=[],tab="week",wk=null,addDate=null,addSub="",draft="",selDay=null,edit
 function validDays(d){return Array.isArray(d)&&d.length===5&&d.every(function(x){return Array.isArray(x)&&x.every(function(s){return typeof s==="string"})})}
 try{items=JSON.parse(localStorage.getItem(KEY)||"[]")}catch(e){items=[]}
 try{var sd=JSON.parse(localStorage.getItem(DK)||"null");if(validDays(sd))DAYS=sd}catch(e){}
-/* Mahalliy keshga yozish + bulutga (Firestore) yuborish */
 function localOnly(){try{localStorage.setItem(KEY,JSON.stringify(items));localStorage.setItem(DK,JSON.stringify(DAYS))}catch(e){}}
 function save(){localOnly();if(window.cloudSave)window.cloudSave()}
 function saveDays(){localOnly();if(window.cloudSave)window.cloudSave()}
-/* Bulutdan kelgan ma'lumotni qo'llash (qayta yuborilmaydi) */
 function applyRemote(it,dy){
   if(Array.isArray(it))items=it;
   if(validDays(dy))DAYS=dy;
@@ -184,8 +154,6 @@ function weekHtml(){
   var rng=mon.getMonth()===fri.getMonth()?mon.getDate()+"–"+fri.getDate()+"-"+MN[fri.getMonth()]:mon.getDate()+"-"+MN[mon.getMonth()]+" – "+fri.getDate()+"-"+MN[fri.getMonth()];
   var h='<div class="wnav"><button class="mv" type="button" data-act="nav" data-n="-1" aria-label="Oldingi hafta">‹</button><div class="wt"><b>'+rng+'</b><small>'+(wk===defWk()?'Hozirgi hafta':'')+'</small></div><button class="mv" type="button" data-act="nav" data-n="1" aria-label="Keyingi hafta">›</button></div>';
   if(wk!==defWk())h+='<div class="bar"><button class="link" type="button" data-act="now">Hozirgi haftaga qaytish</button></div>';
-  var late=wk===defWk()?items.filter(function(i){return !i.done&&i.d<t}):[];
-  if(late.length)h+='<div class="group late"><h3>Muddati o’tgan vazifalar</h3>'+late.map(itemHtml).join("")+'</div>';
   for(var x=0;x<5;x++){
     var d=plus(mon,x),k=iso(d),its=items.filter(function(i){return i.d===k});
     h+='<div class="day'+(k===t?' now':'')+'"><div class="dh"><b>'+nice(d)+'</b>'+(k===t?'<span class="chip">Bugun</span>':'')+'</div>';
@@ -302,88 +270,79 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase
 import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,doc,setDoc,onSnapshot,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-/* ====== SHU YERGA O'ZINGIZNING FIREBASE SOZLAMALARINGIZNI QO'YING ======
-   Firebase Console → Project settings → General → Your apps → Web app → Config */
-const firebaseConfig = {
-  apiKey: "SHU_YERGA_API_KEY",
-  authDomain: "LOYIHA-ID.firebaseapp.com",
-  projectId: "LOYIHA-ID",
-  storageBucket: "LOYIHA-ID.firebasestorage.app",
-  messagingSenderId: "RAQAM",
-  appId: "APP_ID"
-};
-/* ================================================================== */
+/* Firebase sozlamalari Vercel Environment Variables'dan olinadi (/api/config) */
+let firebaseConfig = {};
+try{ firebaseConfig = await (await fetch("/api/config")).json(); }catch(_){}
+if(!firebaseConfig.apiKey){
+  document.querySelector("#lockErr").textContent = "Firebase sozlamalari topilmadi (Vercel Environment Variables).";
+}
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
 const $ = s => document.querySelector(s);
-let mode = "in";            // "in" = kirish, "up" = ro'yxatdan o'tish
-let uid = null, unsub = null, timer = null, firstSnap = true, pendingPhone = null, myPhone = null;
+let uid = null, unsub = null, timer = null, firstSnap = true;
 
-/* Kod -> Firebase hisobi. Foydalanuvchi email ko'rmaydi: kod ichki emailga aylantiriladi.
-   Email noyob bo'lgani uchun bir xil kodni ikki kishi ola olmaydi. */
-const toEmail = c => c.toLowerCase() + "@kod.uvd.app";
-const toPass  = c => "uvd-" + c.toLowerCase() + "-kod";
-
-const ERR = {
-  "auth/email-already-in-use": "Bu kod band. Boshqa kod o’ylab toping.",
-  "auth/invalid-credential": "Kod noto’g’ri.",
-  "auth/user-not-found": "Bunday kod topilmadi.",
-  "auth/wrong-password": "Kod noto’g’ri.",
-  "auth/too-many-requests": "Juda ko’p urinish. Birozdan keyin qayta urinib ko’ring.",
-  "auth/network-request-failed": "Internet aloqasi yo’q.",
-  "auth/operation-not-allowed": "Firebase’da Email/Password yoqilmagan.",
-  "auth/invalid-api-key": "Firebase sozlamalari (apiKey) noto’g’ri."
-};
-const msg = e => ERR[e.code] || ("Xatolik: " + (e.code || e.message));
-
-/* Telefon: +998 xx xxx xx xx */
-function fmtPhone(v){
-  let d = String(v).replace(/\D/g, "");
+/* ---- Telefon raqam: "+998 XX XXX XX XX" ko'rinishida yozish ---- */
+function phoneDigits(v){            // faqat 9 ta raqam (998 dan keyingi qism)
+  let d = v.replace(/\D/g, "");
   if(d.startsWith("998")) d = d.slice(3);
-  d = d.slice(0, 9);
-  let out = "+998";
-  if(d.length) out += " " + d.slice(0,2);
-  if(d.length > 2) out += " " + d.slice(2,5);
-  if(d.length > 5) out += " " + d.slice(5,7);
-  if(d.length > 7) out += " " + d.slice(7,9);
-  return out;
+  return d.slice(0, 9);
 }
-const phoneOk = v => /^\+998 \d{2} \d{3} \d{2} \d{2}$/.test(v);
-$("#phone").addEventListener("input", e => { e.target.value = fmtPhone(e.target.value); });
-$("#phone").addEventListener("focus", e => { if(!e.target.value) e.target.value = "+998 "; });
+function formatPhone(d){
+  let s = "+998";
+  if(d.length > 0) s += " " + d.slice(0, 2);
+  if(d.length > 2) s += " " + d.slice(2, 5);
+  if(d.length > 5) s += " " + d.slice(5, 7);
+  if(d.length > 7) s += " " + d.slice(7, 9);
+  return s;
+}
+const ph = $("#phone");
+ph.addEventListener("focus", () => { if(!ph.value) ph.value = "+998 "; });
+ph.addEventListener("input", () => {
+  const d = phoneDigits(ph.value);
+  ph.value = d ? formatPhone(d) : (ph.value.length > 0 ? "+998 " : "");
+});
+ph.addEventListener("keydown", e => {
+  if(e.key === "Backspace" && ph.value === "+998 "){ e.preventDefault(); ph.value = ""; }
+});
+/* Firebase email/parol bilan ishlaydi, shuning uchun raqam ichkarida emailga aylantiriladi */
+const toEmail = d => "998" + d + "@uyvazifa.app";
 
-function setMode(m){
-  mode = m;
-  const up = m === "up";
-  $("#lockTitle").textContent = up ? "Ro’yxatdan o’tish" : "Kirish";
-  $("#lockHint").textContent = up ? "Telefon raqamingizni kiriting va o’zingiz uchun noyob kod o’ylab toping. Kodni hech kimga bermang." : "Shaxsiy kodingizni kiriting.";
-  $("#pinBtn").textContent = up ? "Hisob yaratish" : "Kirish";
-  $("#modeBtn").textContent = up ? "Hisobim bor — kirish" : "Yangi hisob yaratish";
-  $("#phoneRow").hidden = !up;
-  if(up && !$("#phone").value) $("#phone").value = "+998 ";
-  $("#lockErr").textContent = "";
+function fail(text){
+  const err = $("#lockErr");
+  err.className = "err"; err.textContent = text;
 }
-$("#modeBtn").addEventListener("click", () => setMode(mode === "in" ? "up" : "in"));
 
 $("#authForm").addEventListener("submit", async e => {
   e.preventDefault();
-  const code = $("#pin").value.trim(), btn = $("#pinBtn"), err = $("#lockErr");
+  const d = phoneDigits(ph.value), pass = $("#pin").value;
+  const btn = $("#pinBtn"), err = $("#lockErr");
   err.className = "err"; err.textContent = "";
-  if(!/^[A-Za-z0-9]{6,20}$/.test(code)){ err.textContent = "Kod 6–20 ta harf yoki raqamdan iborat bo’lsin."; return; }
-  if(mode === "up"){
-    const p = fmtPhone($("#phone").value);
-    if(!phoneOk(p)){ err.textContent = "Telefon raqamni to’liq kiriting: +998 xx xxx xx xx"; return; }
-    pendingPhone = p;
-  }
+  if(d.length !== 9 || !pass){ fail("Xato"); return; }
+  const email = toEmail(d);
   btn.disabled = true;
   try{
-    if(mode === "up") await createUserWithEmailAndPassword(auth, toEmail(code), toPass(code));
-    else await signInWithEmailAndPassword(auth, toEmail(code), toPass(code));
-    $("#pin").value = ""; $("#phone").value = "";
-  }catch(ex){ pendingPhone = null; err.textContent = msg(ex); }
+    await signInWithEmailAndPassword(auth, email, pass);       // 1) bor hisobga kirish
+    $("#pin").value = "";
+  }catch(ex){
+    const c = ex.code;
+    if(c === "auth/network-request-failed"){ fail("Internet aloqasi yo’q."); }
+    else if(c === "auth/too-many-requests"){ fail("Juda ko’p urinish. Birozdan keyin urinib ko’ring."); }
+    else if(c === "auth/wrong-password"){ fail("Xato"); }
+    else if(c === "auth/invalid-credential" || c === "auth/user-not-found"){
+      try{                                                      // 2) hisob yo'q bo'lsa yangi ochish
+        await createUserWithEmailAndPassword(auth, email, pass);
+        $("#pin").value = "";
+      }catch(ex2){
+        if(ex2.code === "auth/email-already-in-use") fail("Xato");          // raqam bor, parol noto'g'ri
+        else if(ex2.code === "auth/weak-password") fail("Xato: parol kamida 6 ta belgi");
+        else if(ex2.code === "auth/network-request-failed") fail("Internet aloqasi yo’q.");
+        else fail("Xato");
+      }
+    }else{ fail("Xato"); }
+  }
   btn.disabled = false;
 });
 
@@ -391,18 +350,17 @@ $("#lockNow").addEventListener("click", () => signOut(auth));
 
 function setSync(t){ const s = $("#syncState"); if(s) s.textContent = t; }
 
-/* Har bir o'zgarishdan keyin Firestore'ga yozish (0.4 s kechikish bilan) */
 window.cloudSave = function(){
   if(!uid) return;
   setSync("Saqlanmoqda…");
   clearTimeout(timer);
   timer = setTimeout(async () => {
     try{
-      const data = { items: window.items, days: JSON.stringify(window.DAYS), updatedAt: serverTimestamp() };
-      const ph = pendingPhone || myPhone;
-      if(ph) data.phone = ph;
-      await setDoc(doc(db, "users", uid), data, { merge: true });
-      if(ph){ myPhone = ph; pendingPhone = null; $("#who").textContent = ph; }
+      await setDoc(doc(db, "users", uid), {
+        items: window.items,
+        days: JSON.stringify(window.DAYS),
+        updatedAt: serverTimestamp()
+      });
       setSync("✓ Bulutda saqlandi");
     }catch(ex){ setSync("Saqlanmadi: " + (ex.code || ex.message)); }
   }, 400);
@@ -415,10 +373,10 @@ onAuthStateChanged(auth, user => {
   if(unsub){ unsub(); unsub = null; }
   clearTimeout(timer);
   if(!user){
-    uid = null; myPhone = null; $("#who").textContent = "";
-    wipeLocal();          // umumiy qurilmada boshqa odam ma'lumotni ko'rmasligi uchun
+    uid = null;
+    wipeLocal();
     editing = false; addDate = null;
-    showLock(); setMode("in");
+    showLock();
     return;
   }
   uid = user.uid;
@@ -426,16 +384,15 @@ onAuthStateChanged(auth, user => {
   showApp();
   setSync("Yuklanmoqda…");
   unsub = onSnapshot(doc(db, "users", uid), snap => {
-    if(snap.metadata.hasPendingWrites) return;      // o'zimizning yozuvimiz
+    if(snap.metadata.hasPendingWrites) return;
     if(snap.exists()){
       const d = snap.data();
       let days = null;
       try{ days = JSON.parse(d.days); }catch(_){}
-      if(d.phone){ myPhone = d.phone; $("#who").textContent = d.phone; }
       applyRemote(d.items, days);
       setSync("✓ Sinxronlandi");
     }else if(firstSnap){
-      window.cloudSave();                              // yangi hisob: mahalliy ma'lumotni yuklash
+      window.cloudSave();
     }
     firstSnap = false;
   }, ex => setSync("Xatolik: " + (ex.code || ex.message)));
